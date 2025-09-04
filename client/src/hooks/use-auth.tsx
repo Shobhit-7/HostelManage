@@ -12,6 +12,7 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
+  console.log("AuthProvider rendering...");
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<Student | Faculty | null>(null);
 

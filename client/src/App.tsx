@@ -1,11 +1,103 @@
-function App() {
+import { Switch, Route } from "wouter";
+import { queryClient } from "./lib/queryClient";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { AuthProvider } from "@/hooks/use-auth";
+import { Layout } from "@/components/layout/layout";
+
+// Auth pages
+import Login from "@/pages/login";
+
+// Dashboard
+import Dashboard from "@/pages/dashboard";
+
+// Student pages
+import LeaveApplication from "@/pages/student/leave-application";
+import MessSubscription from "@/pages/student/mess-subscription";
+import RoomTransfer from "@/pages/student/room-transfer";
+import Complaints from "@/pages/student/complaints";
+import Courses from "@/pages/student/courses";
+import Assignments from "@/pages/student/assignments";
+
+// Faculty pages
+import MyCourses from "@/pages/faculty/my-courses";
+import GradeManagement from "@/pages/faculty/grade-management";
+
+// Admin pages
+import UserManagement from "@/pages/admin/user-management";
+import AdminRequests from "@/pages/admin/requests";
+
+// 404 page
+import NotFound from "@/pages/not-found";
+
+function Router() {
+  console.log("Router component rendering...");
   return (
-    <div style={{ padding: '20px', fontFamily: 'Arial, sans-serif' }}>
-      <h1>University Portal - Loading Test</h1>
-      <p>If you can see this, React is working!</p>
-      <p>Backend status: Checking...</p>
-    </div>
+    <Switch>
+      {/* Auth routes */}
+      <Route path="/login" component={Login} />
+      
+      {/* Dashboard */}
+      <Route path="/" component={Dashboard} />
+      <Route path="/dashboard" component={Dashboard} />
+      
+      {/* Student routes */}
+      <Route path="/leave-application" component={LeaveApplication} />
+      <Route path="/mess-subscription" component={MessSubscription} />
+      <Route path="/room-transfer" component={RoomTransfer} />
+      <Route path="/complaints" component={Complaints} />
+      <Route path="/courses" component={Courses} />
+      <Route path="/assignments" component={Assignments} />
+      <Route path="/grades" component={Courses} />
+      <Route path="/attendance" component={Courses} />
+      
+      {/* Faculty routes */}
+      <Route path="/my-courses" component={MyCourses} />
+      <Route path="/grade-management" component={GradeManagement} />
+      <Route path="/student-roster" component={MyCourses} />
+      <Route path="/attendance-records" component={GradeManagement} />
+      
+      {/* Admin routes */}
+      <Route path="/user-management" component={UserManagement} />
+      <Route path="/document-requests" component={AdminRequests} />
+      <Route path="/hostel-management" component={AdminRequests} />
+      <Route path="/analytics" component={AdminRequests} />
+      <Route path="/settings" component={AdminRequests} />
+      
+      {/* Fallback to 404 */}
+      <Route component={NotFound} />
+    </Switch>
   );
+}
+
+function App() {
+  console.log("App component rendering...");
+  
+  try {
+    return (
+      <div style={{ minHeight: '100vh', backgroundColor: '#f5f5f5' }}>
+        <QueryClientProvider client={queryClient}>
+          <TooltipProvider>
+            <AuthProvider>
+              <Layout>
+                <Toaster />
+                <Router />
+              </Layout>
+            </AuthProvider>
+          </TooltipProvider>
+        </QueryClientProvider>
+      </div>
+    );
+  } catch (error) {
+    console.error("Error in App component:", error);
+    return (
+      <div style={{ padding: '20px', color: 'red' }}>
+        <h1>Application Error</h1>
+        <p>There was an error loading the application: {String(error)}</p>
+      </div>
+    );
+  }
 }
 
 export default App;

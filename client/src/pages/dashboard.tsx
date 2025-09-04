@@ -1,4 +1,5 @@
 import { useAuth } from "@/hooks/use-auth";
+import { useLocation } from "wouter";
 import { StatsCard } from "@/components/dashboard/stats-card";
 import { RecentActivities } from "@/components/dashboard/recent-activities";
 import { QuickActions } from "@/components/dashboard/quick-actions";
@@ -8,9 +9,16 @@ import { Button } from "@/components/ui/button";
 import { Trophy, CalendarCheck, ClipboardList, Bed, Users, Book, Clock, AlertTriangle, FileText, ChartLine } from "lucide-react";
 
 export default function Dashboard() {
+  console.log("Dashboard component rendering...");
   const { user, profile } = useAuth();
+  const [, navigate] = useLocation();
+  console.log("Dashboard - user:", user, "profile:", profile);
 
-  if (!user) return null;
+  if (!user) {
+    console.log("Dashboard: No user found, redirecting to login");
+    navigate("/login");
+    return null;
+  }
 
   const renderStudentDashboard = () => (
     <div className="fade-in" data-testid="dashboard-student">

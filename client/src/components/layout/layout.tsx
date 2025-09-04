@@ -8,7 +8,9 @@ interface LayoutProps {
 }
 
 export function Layout({ children }: LayoutProps) {
+  console.log("Layout component rendering...");
   const { isAuthenticated } = useAuth();
+  console.log("isAuthenticated:", isAuthenticated);
 
   if (!isAuthenticated) {
     return <>{children}</>;
