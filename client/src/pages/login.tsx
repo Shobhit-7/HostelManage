@@ -8,12 +8,10 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 
 export default function Login() {
-  console.log("Login component rendering...");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const { login, isAuthenticated } = useAuth();
-  console.log("Login - isAuthenticated:", isAuthenticated);
   const [, navigate] = useLocation();
   const { toast } = useToast();
 

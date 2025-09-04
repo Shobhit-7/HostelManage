@@ -9,13 +9,10 @@ import { Button } from "@/components/ui/button";
 import { Trophy, CalendarCheck, ClipboardList, Bed, Users, Book, Clock, AlertTriangle, FileText, ChartLine } from "lucide-react";
 
 export default function Dashboard() {
-  console.log("Dashboard component rendering...");
   const { user, profile } = useAuth();
   const [, navigate] = useLocation();
-  console.log("Dashboard - user:", user, "profile:", profile);
 
   if (!user) {
-    console.log("Dashboard: No user found, redirecting to login");
     navigate("/login");
     return null;
   }

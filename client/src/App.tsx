@@ -32,7 +32,6 @@ import AdminRequests from "@/pages/admin/requests";
 import NotFound from "@/pages/not-found";
 
 function Router() {
-  console.log("Router component rendering...");
   return (
     <Switch>
       {/* Auth routes */}
@@ -72,32 +71,18 @@ function Router() {
 }
 
 function App() {
-  console.log("App component rendering...");
-  
-  try {
-    return (
-      <div style={{ minHeight: '100vh', backgroundColor: '#f5f5f5' }}>
-        <QueryClientProvider client={queryClient}>
-          <TooltipProvider>
-            <AuthProvider>
-              <Layout>
-                <Toaster />
-                <Router />
-              </Layout>
-            </AuthProvider>
-          </TooltipProvider>
-        </QueryClientProvider>
-      </div>
-    );
-  } catch (error) {
-    console.error("Error in App component:", error);
-    return (
-      <div style={{ padding: '20px', color: 'red' }}>
-        <h1>Application Error</h1>
-        <p>There was an error loading the application: {String(error)}</p>
-      </div>
-    );
-  }
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <AuthProvider>
+          <Layout>
+            <Toaster />
+            <Router />
+          </Layout>
+        </AuthProvider>
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
 }
 
 export default App;
